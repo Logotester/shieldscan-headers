@@ -1,5 +1,7 @@
 # ShieldScan Headers
 
+![ShieldScan Headers](assets/banner.svg)
+
 **Your SPF record exists. It also lets the whole internet send mail as you.**
 
 Most checkers stop at existence. This one reads what your security headers and mail records actually say, tells you the problem in plain words, and gives you the fix next to it. One command, no account, no API key, nothing outside the Python standard library.
