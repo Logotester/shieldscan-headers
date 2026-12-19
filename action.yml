@@ -1,0 +1,37 @@
+name: ShieldScan Headers
+description: Check security headers and mail authentication on every push, with a fix for every finding
+author: ShieldScan
+branding:
+  icon: shield
+  color: blue
+
+inputs:
+  domain:
+    description: Domain or URL to check, for example example.com
+    required: true
+  fail-on:
+    description: What makes the step fail — fail, warning or never
+    required: false
+    default: fail
+  html-report:
+    description: Path for a shareable HTML report, empty to skip
+    required: false
+    default: shieldscan-report.html
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Check headers and mail records
+      shell: bash
+      env:
+        SHIELD_DOMAIN: ${{ inputs.domain }}
+        SHIELD_FAIL_ON: ${{ inputs.fail-on }}
+        SHIELD_HTML: ${{ inputs.html-report }}
+      run: |
+        args=("$SHIELD_DOMAIN" --no-colour --fail-on "$SHIELD_FAIL_ON")
+        if [ -n "$SHIELD_HTML" ]; then args+=(--html "$SHIELD_HTML"); fi
+        python "$GITHUB_ACTION_PATH/shieldscan_headers.py" "${args[@]}"

@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shieldscan-headers"
+version = "0.1.0"
+description = "Read a site's security headers and mail authentication properly, with a fix for every finding"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "ShieldScan" }]
+keywords = ["security-headers", "spf", "dmarc", "caa", "hsts", "csp", "cli", "ci"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.scripts]
+shieldscan-headers = "shieldscan_headers:main"
+
+[project.urls]
+Homepage = "https://shieldscan.arscodes.store"
+Repository = "https://github.com/Logotester/shieldscan-headers"
+
+[tool.setuptools]
+py-modules = ["shieldscan_headers"]
